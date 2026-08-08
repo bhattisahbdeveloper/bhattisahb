@@ -1,21 +1,16 @@
 import type { Metadata } from "next";
-import { Manrope, Playfair_Display } from "next/font/google";
+import { Manrope, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"] });
-const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"] });
+const body = Manrope({ variable: "--font-body", subsets: ["latin"] });
+const display = Space_Grotesk({ variable: "--font-display", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Husnain | Professional Portfolio",
-  description: "The personal portfolio of Husnain. Add a custom professional description here.",
+  title: "Husnain | Portfolio",
+  description: "Husnain's personal portfolio, projects and contact information.",
   other: { "codex-preview": "development" },
-  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${manrope.variable} ${playfair.variable}`}>{children}</body>
-    </html>
-  );
+  return <html lang="en"><body className={`${body.variable} ${display.variable}`}>{children}</body></html>;
 }
