@@ -34,6 +34,8 @@ export default async function Home() {
             {profile.githubUrl && <a href={profile.githubUrl} target="_blank" rel="noreferrer">GitHub</a>}
             {profile.linkedinUrl && <a href={profile.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</a>}
             {profile.email && <a href={`mailto:${profile.email}`}>Email</a>}
+            {profile.phone && <a href={`tel:${profile.phone.replace(/\s/g, "")}`}>Call</a>}
+            {profile.whatsapp && <a href={`https://wa.me/${profile.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">WhatsApp</a>}
           </div>
         </div>
         <div className="portraitWrap" aria-label="Profile photo">
@@ -112,6 +114,13 @@ export default async function Home() {
           <p className="sectionNo">04 / CONTACT</p>
           <h2 className="sectionTitle">Have an idea?<br /><em>Let&apos;s build it.</em></h2>
           <p className="contactNote">Messages sent here appear directly in your private admin inbox.</p>
+          {(profile.email || profile.phone || profile.whatsapp) && (
+            <div className="contactDetails">
+              {profile.email && <a href={`mailto:${profile.email}`}><span>Email</span><strong>{profile.email}</strong></a>}
+              {profile.phone && <a href={`tel:${profile.phone.replace(/\s/g, "")}`}><span>Phone</span><strong>{profile.phone}</strong></a>}
+              {profile.whatsapp && <a href={`https://wa.me/${profile.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noreferrer"><span>WhatsApp</span><strong>{profile.whatsapp}</strong></a>}
+            </div>
+          )}
         </div>
         <form className="contactForm" action="/api/contact" method="post">
           <label>Name<input required name="name" placeholder="Your name" /></label>

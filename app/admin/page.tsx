@@ -120,6 +120,7 @@ export default function AdminPage() {
               <Field label="About me" value={content.profile.about} onChange={(v) => updateProfile("about", v)} wide area />
               <Field label="Public email" value={content.profile.email} onChange={(v) => updateProfile("email", v)} />
               <Field label="Phone" value={content.profile.phone} onChange={(v) => updateProfile("phone", v)} />
+              <Field label="WhatsApp number" value={content.profile.whatsapp} onChange={(v) => updateProfile("whatsapp", v)} />
               <Field label="GitHub URL" value={content.profile.githubUrl} onChange={(v) => updateProfile("githubUrl", v)} />
               <Field label="LinkedIn URL" value={content.profile.linkedinUrl} onChange={(v) => updateProfile("linkedinUrl", v)} />
             </div>
